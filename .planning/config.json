@@ -1,0 +1,326 @@
+{
+  "project": {
+    "name": "Developer Portfolio Website",
+    "id": "portfolio-site-2026",
+    "version": "1.0.0",
+    "created": "2026-11-04"
+  },
+  "workflow": {
+    "phase_system": "gsd",
+    "parallel_phases_enabled": true,
+    "checkpoint_frequency": "end_of_phase",
+    "auto_commit": true,
+    "auto_tag_milestones": true
+  },
+  "git": {
+    "repository": "initialized",
+    "default_branch": "main",
+    "feature_branch_prefix": "feature/",
+    "planning_branch_prefix": ".planning/",
+    "commit_trailer": "Co-authored-by: Portfolio Team <dev@portfolio.local>"
+  },
+  "technology": {
+    "framework": {
+      "primary": "next.js",
+      "version": "14.0+",
+      "router": "app",
+      "language": "typescript",
+      "strict_mode": true
+    },
+    "styling": {
+      "engine": "tailwindcss",
+      "version": "4.0+",
+      "theme": "dark",
+      "base_color": "#07090e",
+      "accent_colors": ["#00d4ff", "#ff006e", "#00ff41"]
+    },
+    "animation": {
+      "library": "framer-motion",
+      "target_fps": 60,
+      "duration_presets": {
+        "quick": 200,
+        "standard": 300,
+        "emphasis": 500
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "icon_count": "300+"
+    },
+    "fonts": {
+      "monospace": ["JetBrains Mono", "Geist Mono"],
+      "body": ["Inter", "Geist Sans"]
+    },
+    "canvas": {
+      "approach": "canvas-api-only",
+      "algorithms": ["lorentz-attractor", "perlin-noise"],
+      "no_three_js": true,
+      "bundle_constraint": "<2MB"
+    },
+    "deployment": {
+      "primary": "vercel",
+      "secondary": "cloudflare-pages",
+      "domain": "custom-domain-optional-v1",
+      "ssl": "automatic"
+    }
+  },
+  "performance": {
+    "lighthouse": {
+      "performance": 95,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 95
+    },
+    "web_vitals": {
+      "fcp_ms": 800,
+      "lcp_ms": 1500,
+      "tti_ms": 1500,
+      "cls": 0.05,
+      "fid_ms": 100
+    },
+    "bundle": {
+      "target_gzipped_kb": 200,
+      "profile_tools": ["next/bundle-analyzer", "webpack-bundle-analyzer"],
+      "lazy_load_components": ["canvas", "dag", "terminal"]
+    },
+    "animation": {
+      "target_fps": 60,
+      "gpu_accelerated": true,
+      "will_change_sparse": true,
+      "reduced_motion_respected": true
+    }
+  },
+  "accessibility": {
+    "wcag_level": "AA",
+    "min_contrast": 4.5,
+    "focus_visible": true,
+    "semantic_html": true,
+    "aria_labels": true,
+    "keyboard_navigation": true
+  },
+  "phases": {
+    "phase_1": {
+      "name": "Foundation & Core Layout",
+      "duration_days": 7,
+      "start": "2026-11-04",
+      "end": "2026-11-11",
+      "features": [
+        "Next.js init with TS + Tailwind",
+        "Dark theme system",
+        "Responsive navbar (desktop + mobile)",
+        "Hero section with animations",
+        "Vercel deployment skeleton",
+        "Basic layout structure"
+      ],
+      "deliverables": [
+        "Working Next.js project",
+        "GitHub repo with clean history",
+        "Vercel preview URL",
+        "PHASE-1-PLAN.md",
+        "PHASE-1-LOG.md"
+      ],
+      "success_criteria": [
+        "Dark theme applied everywhere",
+        "Navbar responsive and sticky",
+        "Hero animates on load",
+        "Mobile: 320px+ responsive",
+        "No console errors",
+        "Vercel deployment live",
+        "Lighthouse ≥90"
+      ]
+    },
+    "phase_2": {
+      "name": "Interactive Widgets",
+      "duration_days": 7,
+      "start": "2026-11-11",
+      "end": "2026-11-18",
+      "depends_on": "phase_1",
+      "parallel_eligible": false,
+      "features": [
+        "Floating terminal widget",
+        "Generative canvas visualizer",
+        "Pipeline DAG visualization",
+        "Performance stats dashboard"
+      ],
+      "deliverables": [
+        "4 widget components",
+        "PHASE-2-PLAN.md",
+        "PHASE-2-LOG.md",
+        "Animation patterns documented"
+      ],
+      "success_criteria": [
+        "Terminal responds to commands",
+        "Canvas 60 FPS (verified with DevTools)",
+        "DAG renders and animates",
+        "Stats dashboard displays",
+        "Mobile functional",
+        "No performance regression"
+      ]
+    },
+    "phase_3": {
+      "name": "Project Showcase",
+      "duration_days": 7,
+      "start": "2026-11-18",
+      "end": "2026-11-25",
+      "depends_on": "phase_1",
+      "parallel_eligible": true,
+      "features": [
+        "Projects data model",
+        "Project grid (responsive)",
+        "Tech stack filtering",
+        "Project detail modal"
+      ],
+      "deliverables": [
+        "ProjectGrid, ProjectCard, FilterButtons components",
+        "Sample projects data",
+        "PHASE-3-PLAN.md",
+        "PHASE-3-LOG.md"
+      ],
+      "success_criteria": [
+        "Grid displays 6+ projects",
+        "Filtering works correctly",
+        "Modal opens/closes smoothly",
+        "Images lazy-load",
+        "Mobile responsive",
+        "No horizontal scroll"
+      ]
+    },
+    "phase_4": {
+      "name": "Contact & Integration",
+      "duration_days": 7,
+      "start": "2026-11-25",
+      "end": "2026-12-02",
+      "depends_on": "phase_1",
+      "parallel_eligible": true,
+      "features": [
+        "Contact form + validation",
+        "Email backend integration",
+        "Social links footer",
+        "SEO/OG metadata",
+        "robots.txt, sitemap.xml"
+      ],
+      "deliverables": [
+        "ContactForm, Footer components",
+        "Email configuration",
+        "SEO setup",
+        "PHASE-4-PLAN.md",
+        "PHASE-4-LOG.md"
+      ],
+      "success_criteria": [
+        "Form submits successfully",
+        "Email received in inbox",
+        "OG preview works on LinkedIn/Twitter",
+        "SEO metadata in page source",
+        "robots.txt accessible",
+        "Form validation working"
+      ]
+    },
+    "phase_5": {
+      "name": "Performance & Deployment",
+      "duration_days": 7,
+      "start": "2026-12-02",
+      "end": "2026-12-09",
+      "depends_on": ["phase_1", "phase_2", "phase_3", "phase_4"],
+      "parallel_eligible": false,
+      "features": [
+        "Lighthouse optimization",
+        "Bundle analysis & tree-shaking",
+        "Performance testing (real devices)",
+        "Mobile performance validation",
+        "Production deployment",
+        "Analytics monitoring setup"
+      ],
+      "deliverables": [
+        "BUNDLE-REPORT.md",
+        "PERFORMANCE-AUDIT.md",
+        "Lighthouse report (HTML)",
+        "QA-CHECKLIST.md",
+        "DEPLOYMENT.md",
+        "PHASE-5-PLAN.md",
+        "PHASE-5-LOG.md",
+        "Live production URL"
+      ],
+      "success_criteria": [
+        "Lighthouse ≥95 all categories",
+        "Bundle size <200KB gzipped",
+        "TTI <1.5s on 4G",
+        "FCP <800ms on 4G",
+        "CLS <0.05",
+        "Production URL live",
+        "Analytics tracking active",
+        "No console errors",
+        "All UAT items passing"
+      ]
+    }
+  },
+  "data_models": {
+    "project": {
+      "fields": ["id", "title", "description", "longDescription", "technologies", "imageUrl", "liveUrl", "githubUrl", "role", "timeline", "featured"],
+      "sample_count": 6
+    },
+    "skill": {
+      "fields": ["category", "items"],
+      "categories": ["Frontend", "Backend", "Tools", "AI/ML", "DevOps"]
+    },
+    "experience": {
+      "fields": ["company", "position", "timeline", "description"]
+    },
+    "social_link": {
+      "fields": ["platform", "url", "icon"],
+      "platforms": ["github", "linkedin", "twitter", "email"]
+    }
+  },
+  "testing": {
+    "framework": "vitest",
+    "ui_testing": "react-testing-library",
+    "e2e": "playwright-optional",
+    "coverage_target": 80,
+    "lighthouse_ci": false,
+    "device_testing": ["chrome-desktop", "safari-mobile", "android-chrome"]
+  },
+  "linting": {
+    "linter": "eslint",
+    "formatter": "prettier",
+    "pre_commit_hooks": true,
+    "strict_mode": true
+  },
+  "deployment": {
+    "platform": "vercel",
+    "backup_platform": "cloudflare-pages",
+    "auto_deploy": "main-branch",
+    "preview_deployments": true,
+    "ssl": "automatic",
+    "monitoring": {
+      "analytics": "vercel-analytics",
+      "error_tracking": "sentry-optional",
+      "status_page": "manual"
+    }
+  },
+  "team_roles": {
+    "product_owner": "You",
+    "developer": "You",
+    "designer": "You (Dark theme reference provided)",
+    "qa": "Manual + automated tests"
+  },
+  "documentation": {
+    "planning_directory": ".planning/",
+    "required_files": [
+      "PROJECT.md",
+      "REQUIREMENTS.md",
+      "ROADMAP.md",
+      "STATE.md",
+      "config.json"
+    ],
+    "phase_plan_template": "PHASE-N-PLAN.md",
+    "phase_log_template": "PHASE-N-LOG.md",
+    "research_directory": "research/",
+    "research_summary": "research/SUMMARY.md"
+  },
+  "version_control": {
+    "initial_commit_message": "chore: initialize portfolio project with GSD planning artifacts",
+    "phase_commit_strategy": "atomic",
+    "tag_format": "phase-N-complete",
+    "keep_planning_commits": true,
+    "planning_branch": ".planning"
+  }
+}
