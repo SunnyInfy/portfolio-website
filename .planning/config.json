@@ -51,11 +51,19 @@
       "monospace": ["JetBrains Mono", "Geist Mono"],
       "body": ["Inter", "Geist Sans"]
     },
+    "experience": {
+      "north_star": "feels-alive",
+      "design_reference": ".planning/DESIGN-REFERENCE.md",
+      "identity": ".planning/IDENTITY.md",
+      "budget_policy": "ambition-gated",
+      "_comment": "Richness decides the budget, not the reverse. Previous caps (no_three_js, hard <200KB first-load, Lighthouse 95 as a gate) are retired."
+    },
     "canvas": {
-      "approach": "canvas-api-only",
-      "algorithms": ["lorentz-attractor", "perlin-noise"],
-      "no_three_js": true,
-      "bundle_constraint": "<2MB"
+      "approach": "gpu-allowed",
+      "renderers": ["webgl", "three.js", "react-three-fiber", "canvas-api"],
+      "three_js": "allowed-for-hero-and-signature-widgets",
+      "algorithms": ["particle-field", "lorentz-attractor", "perlin-noise"],
+      "heavy_scene_loading": "lazy + capability-gated + prefers-reduced-motion fallback"
     },
     "deployment": {
       "primary": "vercel",
@@ -65,23 +73,26 @@
     }
   },
   "performance": {
+    "policy": "ambition-gated — targets protect the experience in DESIGN-REFERENCE.md; they are budgets to engineer toward (lazy-load, capability-gate, fallback), NOT gates that veto 3D/richness. Accessibility floor is non-negotiable.",
     "lighthouse": {
-      "performance": 95,
+      "performance": 90,
       "accessibility": 95,
       "best_practices": 95,
-      "seo": 95
+      "seo": 95,
+      "note": "performance measured on the static fallback / reduced-motion path; the live GPU hero is exempt from the perf gate but must lazy-load"
     },
     "web_vitals": {
       "fcp_ms": 800,
-      "lcp_ms": 1500,
-      "tti_ms": 1500,
+      "lcp_ms": 2500,
+      "tti_ms": 2000,
       "cls": 0.05,
       "fid_ms": 100
     },
     "bundle": {
-      "target_gzipped_kb": 200,
+      "initial_route_target_gzipped_kb": 200,
+      "heavy_scenes": "excluded from initial — loaded on demand via next/dynamic + capability gate",
       "profile_tools": ["next/bundle-analyzer", "webpack-bundle-analyzer"],
-      "lazy_load_components": ["canvas", "dag", "terminal"]
+      "lazy_load_components": ["hero-3d", "canvas", "dag", "terminal"]
     },
     "animation": {
       "target_fps": 60,
@@ -255,7 +266,19 @@
   },
   "data_models": {
     "project": {
-      "fields": ["id", "title", "description", "longDescription", "technologies", "imageUrl", "liveUrl", "githubUrl", "role", "timeline", "featured"],
+      "fields": [
+        "id",
+        "title",
+        "description",
+        "longDescription",
+        "technologies",
+        "imageUrl",
+        "liveUrl",
+        "githubUrl",
+        "role",
+        "timeline",
+        "featured"
+      ],
       "sample_count": 6
     },
     "skill": {
